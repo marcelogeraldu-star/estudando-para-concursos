@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudando para Concursos</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --border: #475569;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .container { max-width: 920px; margin: 0 auto; }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 { margin: 0; font-size: 1.3rem; }
+    header p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+
+    .badge {
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid #3b82f6;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num { font-size: 1.35rem; font-weight: 800; color: #93c5fd; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    select, input, textarea, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 700;
+      border: none;
+      transition: filter 0.15s ease;
+    }
+
+    button:hover { filter: brightness(1.08); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+    }
+
+    .tag {
+      background: var(--surface-2);
+      color: #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .q-enunciado {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .options { display: flex; flex-direction: column; gap: 8px; }
+
+    .opt-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .opt-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--accent);
+      color: #a7f3d0;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-row button { flex: 1; min-width: 130px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .full { grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>📚 Estudando para Concursos</h1>
+        <p>Simulados, revisão de erros e banco de questões — Educação e Concursos</p>
+      </div>
+      <span class="badge">v1.0 • GitHub Pages</span>
+    </header>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-num" id="stRespondidas">0</div>
+        <div class="stat-label">Respondidas</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="stAcertos">0</div>
+        <div class="stat-label">Acertos</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="stAproveitamento">0%</div>
+        <div class="stat-label">Aproveitamento</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="stErros">0</div>
+        <div class="stat-label">Caderno de Erros</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <div>
+          <label for="selDisciplina">Disciplina</label>
+          <select id="sel
